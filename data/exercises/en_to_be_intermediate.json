@@ -1,0 +1,12 @@
+[
+  {"id": 6, "sentence": "I ___ tired yesterday.", "translation": "Я был уставшим вчера.", "correct": "was", "options": ["am", "was", "were", "be"]},
+  {"id": 7, "sentence": "They ___ at school last week.", "translation": "Они были в школе на прошлой неделе.", "correct": "were", "options": ["are", "was", "were", "been"]},
+  {"id": 8, "sentence": "She ___ not happy about the news.", "translation": "Она не была рада новостям.", "correct": "was", "options": ["is", "was", "were", "been"]},
+  {"id": 9, "sentence": "The children ___ playing in the garden.", "translation": "Дети играли в саду.", "correct": "were", "options": ["was", "were", "are", "is"]},
+  {"id": 10, "sentence": "It ___ cold last night.", "translation": "Вчера вечером было холодно.", "correct": "was", "options": ["is", "was", "were", "been"]},
+  {"id": 66, "sentence": "We ___ at the cinema yesterday.", "translation": "Мы были в кинотеатре вчера.", "correct": "were", "options": ["are", "was", "were", "been"]},
+  {"id": 67, "sentence": "You ___ right about that.", "translation": "Ты был прав насчет этого.", "correct": "were", "options": ["are", "was", "were", "is"]},
+  {"id": 68, "sentence": "The movie ___ very interesting.", "translation": "Фильм был очень интересным.", "correct": "was", "options": ["is", "was", "were", "been"]},
+  {"id": 69, "sentence": "My parents ___ born in 1980.", "translation": "Мои родители родились в 1980 году.", "correct": "were", "options": ["are", "was", "were", "is"]},
+  {"id": 70, "sentence": "The weather ___ perfect for a picnic.", "translation": "Погода была идеальной для пикника.", "correct": "was", "options": ["is", "was", "were", "been"]}
+]

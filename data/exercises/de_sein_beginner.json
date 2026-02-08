@@ -1,0 +1,12 @@
+[
+  {"id": 31, "sentence": "Ich ___ müde.", "translation": "Я уставший.", "correct": "bin", "options": ["bin", "bist", "ist", "sind"]},
+  {"id": 32, "sentence": "Du ___ mein Freund.", "translation": "Ты мой друг.", "correct": "bist", "options": ["bin", "bist", "ist", "sind"]},
+  {"id": 33, "sentence": "Er ___ Lehrer.", "translation": "Он учитель.", "correct": "ist", "options": ["bin", "bist", "ist", "sind"]},
+  {"id": 34, "sentence": "Wir ___ glücklich.", "translation": "Мы счастливы.", "correct": "sind", "options": ["bin", "ist", "seid", "sind"]},
+  {"id": 35, "sentence": "Ihr ___ nett.", "translation": "Вы милые.", "correct": "seid", "options": ["bin", "ist", "seid", "sind"]},
+  {"id": 91, "sentence": "Sie (sg.) ___ schön.", "translation": "Она красивая.", "correct": "ist", "options": ["bin", "bist", "ist", "sind"]},
+  {"id": 92, "sentence": "Das Buch ___ interessant.", "translation": "Книга интересная.", "correct": "ist", "options": ["bin", "bist", "ist", "sind"]},
+  {"id": 93, "sentence": "Ich ___ Student.", "translation": "Я студент.", "correct": "bin", "options": ["bin", "bist", "ist", "sind"]},
+  {"id": 94, "sentence": "Sie (pl.) ___ aus Deutschland.", "translation": "Они из Германии.", "correct": "sind", "options": ["bin", "ist", "seid", "sind"]},
+  {"id": 95, "sentence": "Du ___ sehr klug.", "translation": "Ты очень умный.", "correct": "bist", "options": ["bin", "bist", "ist", "sind"]}
+]

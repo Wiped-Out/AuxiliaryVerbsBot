@@ -1,0 +1,12 @@
+[
+  {"id": 51, "sentence": "Ich ___ gestern viel gearbeitet.", "translation": "Я вчера много работал.", "correct": "habe", "options": ["habe", "hatte", "hätte", "haben"]},
+  {"id": 52, "sentence": "Er ___ keine Zeit letzte Woche.", "translation": "У него не было времени на прошлой неделе.", "correct": "hatte", "options": ["hat", "hatte", "hätte", "hatten"]},
+  {"id": 53, "sentence": "Wir ___ das Buch schon gelesen.", "translation": "Мы уже прочитали книгу.", "correct": "haben", "options": ["haben", "hatten", "hätten", "hat"]},
+  {"id": 54, "sentence": "Die Studenten ___ die Prüfung bestanden.", "translation": "Студенты сдали экзамен.", "correct": "haben", "options": ["haben", "hatten", "hat", "hätten"]},
+  {"id": 55, "sentence": "Du ___ recht gehabt.", "translation": "Ты был прав.", "correct": "hast", "options": ["hast", "hattest", "hättest", "haben"]},
+  {"id": 111, "sentence": "Sie (sg.) ___ einen Unfall gehabt.", "translation": "Она попала в аварию.", "correct": "hat", "options": ["hat", "hatte", "hätte", "haben"]},
+  {"id": 112, "sentence": "Ihr ___ das schon gemacht.", "translation": "Вы уже это сделали.", "correct": "habt", "options": ["habt", "hattet", "hättet", "haben"]},
+  {"id": 113, "sentence": "Ich ___ kein Glück gehabt.", "translation": "Мне не повезло.", "correct": "habe", "options": ["habe", "hatte", "hätte", "haben"]},
+  {"id": 114, "sentence": "Wir ___ viel Spaß gehabt.", "translation": "Мы много повеселились.", "correct": "haben", "options": ["haben", "hatten", "hätten", "hat"]},
+  {"id": 115, "sentence": "Du ___ genug Zeit gehabt.", "translation": "У тебя было достаточно времени.", "correct": "hast", "options": ["hast", "hattest", "hättest", "haben"]}
+]

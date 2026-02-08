@@ -1,0 +1,12 @@
+[
+  {"id": 26, "sentence": "By the time she arrived, he ___ already left.", "translation": "К тому времени, как она пришла, он уже ушел.", "correct": "had", "options": ["have", "has", "had", "having"]},
+  {"id": 27, "sentence": "I ___ been working here since 2015.", "translation": "Я работаю здесь с 2015 года.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 28, "sentence": "She ___ been studying for three hours when I called.", "translation": "Она училась три часа, когда я позвонил.", "correct": "had", "options": ["have", "has", "had", "having"]},
+  {"id": 29, "sentence": "If I ___ known earlier, I would have helped.", "translation": "Если бы я знал раньше, я бы помог.", "correct": "had", "options": ["have", "has", "had", "having"]},
+  {"id": 30, "sentence": "The project ___ been completed before the deadline.", "translation": "Проект был завершен до крайнего срока.", "correct": "had", "options": ["have", "has", "had", "having"]},
+  {"id": 86, "sentence": "They ___ been waiting for hours before the train arrived.", "translation": "Они ждали часами, прежде чем прибыл поезд.", "correct": "had", "options": ["have", "has", "had", "having"]},
+  {"id": 87, "sentence": "I wish I ___ studied harder.", "translation": "Жаль, что я не учился усерднее.", "correct": "had", "options": ["have", "has", "had", "having"]},
+  {"id": 88, "sentence": "We ___ never seen such a beautiful sunset.", "translation": "Мы никогда не видели такого красивого заката.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 89, "sentence": "She ___ already finished when I started.", "translation": "Она уже закончила, когда я начал.", "correct": "had", "options": ["have", "has", "had", "having"]},
+  {"id": 90, "sentence": "If only we ___ more time.", "translation": "Если бы только у нас было больше времени.", "correct": "had", "options": ["have", "has", "had", "having"]}
+]

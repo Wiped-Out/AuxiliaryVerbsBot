@@ -1,0 +1,12 @@
+[
+  {"id": 21, "sentence": "He ___ a dog when he was young.", "translation": "У него была собака, когда он был молодым.", "correct": "had", "options": ["have", "has", "had", "having"]},
+  {"id": 22, "sentence": "I ___ already finished my homework.", "translation": "Я уже закончил домашнюю работу.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 23, "sentence": "She ___ never been to Paris.", "translation": "Она никогда не была в Париже.", "correct": "has", "options": ["have", "has", "had", "having"]},
+  {"id": 24, "sentence": "We ___ just arrived at the airport.", "translation": "Мы только что прибыли в аэропорт.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 25, "sentence": "They ___ lived here for ten years.", "translation": "Они прожили здесь десять лет.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 81, "sentence": "She ___ visited many countries.", "translation": "Она посетила много стран.", "correct": "has", "options": ["have", "has", "had", "having"]},
+  {"id": 82, "sentence": "I ___ seen this movie before.", "translation": "Я видел этот фильм раньше.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 83, "sentence": "They ___ owned this house for years.", "translation": "Они владели этим домом годами.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 84, "sentence": "He ___ worked here since 2020.", "translation": "Он работал здесь с 2020 года.", "correct": "has", "options": ["have", "has", "had", "having"]},
+  {"id": 85, "sentence": "We ___ already eaten dinner.", "translation": "Мы уже поужинали.", "correct": "have", "options": ["have", "has", "had", "having"]}
+]

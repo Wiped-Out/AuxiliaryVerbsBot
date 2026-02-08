@@ -1,0 +1,12 @@
+[
+  {"id": 41, "sentence": "Wenn ich reich ___, würde ich reisen.", "translation": "Если бы я был богатым, я бы путешествовал.", "correct": "wäre", "options": ["bin", "war", "wäre", "sei"]},
+  {"id": 42, "sentence": "Er tat so, als ___ er krank.", "translation": "Он делал вид, что болен.", "correct": "wäre", "options": ["ist", "war", "wäre", "sei"]},
+  {"id": 43, "sentence": "Ich wünschte, du ___ hier.", "translation": "Жаль, что тебя нет здесь.", "correct": "wärst", "options": ["bist", "warst", "wärst", "wärest"]},
+  {"id": 44, "sentence": "Es ___ besser, wenn wir früher gegangen wären.", "translation": "Было бы лучше, если бы мы ушли раньше.", "correct": "wäre", "options": ["ist", "war", "wäre", "sei"]},
+  {"id": 45, "sentence": "Wenn sie (sg.) hier ___, könnte sie helfen.", "translation": "Если бы она была здесь, она могла бы помочь.", "correct": "wäre", "options": ["ist", "war", "wäre", "sei"]},
+  {"id": 101, "sentence": "Ich wünschte, ich ___ jünger.", "translation": "Жаль, что я не моложе.", "correct": "wäre", "options": ["bin", "war", "wäre", "sei"]},
+  {"id": 102, "sentence": "Wenn das Wetter besser ___, gingen wir spazieren.", "translation": "Если бы погода была лучше, мы бы пошли гулять.", "correct": "wäre", "options": ["ist", "war", "wäre", "sei"]},
+  {"id": 103, "sentence": "Sie täten so, als ___ sie überrascht.", "translation": "Они делали вид, что удивлены.", "correct": "wären", "options": ["sind", "waren", "wären", "seien"]},
+  {"id": 104, "sentence": "Es ___ schön gewesen, dich zu sehen.", "translation": "Было бы приятно увидеть тебя.", "correct": "wäre", "options": ["ist", "war", "wäre", "sei"]},
+  {"id": 105, "sentence": "Wenn du pünktlich ___, hätten wir den Zug erreicht.", "translation": "Если бы ты был пунктуальным, мы бы успели на поезд.", "correct": "wärst", "options": ["bist", "warst", "wärst", "seist"]}
+]

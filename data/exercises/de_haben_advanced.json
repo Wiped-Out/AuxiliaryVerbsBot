@@ -1,0 +1,12 @@
+[
+  {"id": 56, "sentence": "Wenn ich mehr Zeit ___, würde ich dir helfen.", "translation": "Если бы у меня было больше времени, я бы помог тебе.", "correct": "hätte", "options": ["habe", "hatte", "hätte", "hättest"]},
+  {"id": 57, "sentence": "Ich wünschte, ich ___ mehr Geld.", "translation": "Жаль, что у меня нет больше денег.", "correct": "hätte", "options": ["habe", "hatte", "hätte", "haben"]},
+  {"id": 58, "sentence": "Wenn du mir geholfen ___, wäre ich fertig.", "translation": "Если бы ты мне помог, я бы закончил.", "correct": "hättest", "options": ["hast", "hattest", "hättest", "hätte"]},
+  {"id": 59, "sentence": "Er tat so, als ___ er nichts gehört.", "translation": "Он делал вид, что ничего не слышал.", "correct": "hätte", "options": ["hat", "hatte", "hätte", "habe"]},
+  {"id": 60, "sentence": "Wenn wir das gewusst ___, wären wir nicht gekommen.", "translation": "Если бы мы это знали, мы бы не пришли.", "correct": "hätten", "options": ["haben", "hatten", "hätten", "hättet"]},
+  {"id": 116, "sentence": "Wenn ich das gewusst ___, hätte ich anders gehandelt.", "translation": "Если бы я это знал, я бы действовал иначе.", "correct": "hätte", "options": ["habe", "hatte", "hätte", "haben"]},
+  {"id": 117, "sentence": "Ich wünschte, wir ___ mehr Zeit zusammen.", "translation": "Жаль, что у нас нет больше времени вместе.", "correct": "hätten", "options": ["haben", "hatten", "hätten", "hättet"]},
+  {"id": 118, "sentence": "Wenn sie (sg.) Geduld ___, würde es klappen.", "translation": "Если бы у нее было терпение, это бы получилось.", "correct": "hätte", "options": ["hat", "hatte", "hätte", "haben"]},
+  {"id": 119, "sentence": "Sie täten so, als ___ sie nichts davon gewusst.", "translation": "Они делали вид, что ничего об этом не знали.", "correct": "hätten", "options": ["haben", "hatten", "hätten", "hättet"]},
+  {"id": 120, "sentence": "Wenn ihr früher angefangen ___, wärt ihr fertig.", "translation": "Если бы вы начали раньше, вы бы закончили.", "correct": "hättet", "options": ["habt", "hattet", "hättet", "hätten"]}
+]

@@ -1,0 +1,12 @@
+[
+  {"id": 1, "sentence": "I ___ a student.", "translation": "Я студент.", "correct": "am", "options": ["am", "is", "are", "was"]},
+  {"id": 2, "sentence": "She ___ my sister.", "translation": "Она моя сестра.", "correct": "is", "options": ["am", "is", "are", "were"]},
+  {"id": 3, "sentence": "They ___ happy.", "translation": "Они счастливы.", "correct": "are", "options": ["am", "is", "are", "was"]},
+  {"id": 4, "sentence": "He ___ a doctor.", "translation": "Он врач.", "correct": "is", "options": ["am", "is", "are", "were"]},
+  {"id": 5, "sentence": "We ___ friends.", "translation": "Мы друзья.", "correct": "are", "options": ["am", "is", "are", "was"]},
+  {"id": 61, "sentence": "You ___ very smart.", "translation": "Ты очень умный.", "correct": "are", "options": ["am", "is", "are", "was"]},
+  {"id": 62, "sentence": "It ___ a beautiful day.", "translation": "Это прекрасный день.", "correct": "is", "options": ["am", "is", "are", "was"]},
+  {"id": 63, "sentence": "The cat ___ on the table.", "translation": "Кошка на столе.", "correct": "is", "options": ["am", "is", "are", "were"]},
+  {"id": 64, "sentence": "I ___ ready.", "translation": "Я готов.", "correct": "am", "options": ["am", "is", "are", "was"]},
+  {"id": 65, "sentence": "They ___ from Russia.", "translation": "Они из России.", "correct": "are", "options": ["am", "is", "are", "was"]}
+]

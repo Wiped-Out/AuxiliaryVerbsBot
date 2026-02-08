@@ -1,0 +1,12 @@
+[
+  {"id": 16, "sentence": "I ___ a car.", "translation": "У меня есть машина.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 17, "sentence": "She ___ a beautiful dress.", "translation": "У нее есть красивое платье.", "correct": "has", "options": ["have", "has", "had", "having"]},
+  {"id": 18, "sentence": "We ___ two children.", "translation": "У нас двое детей.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 19, "sentence": "He ___ a new job.", "translation": "У него новая работа.", "correct": "has", "options": ["have", "has", "had", "having"]},
+  {"id": 20, "sentence": "They ___ many friends.", "translation": "У них много друзей.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 76, "sentence": "I ___ a question.", "translation": "У меня есть вопрос.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 77, "sentence": "She ___ blue eyes.", "translation": "У нее голубые глаза.", "correct": "has", "options": ["have", "has", "had", "having"]},
+  {"id": 78, "sentence": "We ___ a big house.", "translation": "У нас большой дом.", "correct": "have", "options": ["have", "has", "had", "having"]},
+  {"id": 79, "sentence": "The cat ___ sharp claws.", "translation": "У кошки острые когти.", "correct": "has", "options": ["have", "has", "had", "having"]},
+  {"id": 80, "sentence": "You ___ a nice smile.", "translation": "У тебя милая улыбка.", "correct": "have", "options": ["have", "has", "had", "having"]}
+]

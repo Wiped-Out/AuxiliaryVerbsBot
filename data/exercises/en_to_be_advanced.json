@@ -1,0 +1,12 @@
+[
+  {"id": 11, "sentence": "If I ___ you, I would accept the offer.", "translation": "Если бы я был тобой, я бы принял предложение.", "correct": "were", "options": ["am", "was", "were", "be"]},
+  {"id": 12, "sentence": "The report ___ submitted before the deadline.", "translation": "Отчет был подан до крайнего срока.", "correct": "was", "options": ["is", "was", "were", "been"]},
+  {"id": 13, "sentence": "Had they ___ more careful, the accident wouldn't have happened.", "translation": "Если бы они были более осторожными, аварии бы не случилось.", "correct": "been", "options": ["be", "was", "were", "been"]},
+  {"id": 14, "sentence": "I wish I ___ taller.", "translation": "Жаль, что я не выше ростом.", "correct": "were", "options": ["am", "was", "were", "been"]},
+  {"id": 15, "sentence": "The documents ___ supposed to be signed yesterday.", "translation": "Документы должны были быть подписаны вчера.", "correct": "were", "options": ["are", "was", "were", "been"]},
+  {"id": 71, "sentence": "If it ___ not for you, I would have failed.", "translation": "Если бы не ты, я бы провалился.", "correct": "were", "options": ["am", "was", "were", "is"]},
+  {"id": 72, "sentence": "The work ___ completed by the team.", "translation": "Работа была выполнена командой.", "correct": "was", "options": ["is", "was", "were", "been"]},
+  {"id": 73, "sentence": "She acts as if she ___ the boss.", "translation": "Она ведет себя так, как будто она начальница.", "correct": "were", "options": ["am", "was", "were", "is"]},
+  {"id": 74, "sentence": "The results ___ announced last Friday.", "translation": "Результаты были объявлены в прошлую пятницу.", "correct": "were", "options": ["are", "was", "were", "been"]},
+  {"id": 75, "sentence": "I wish they ___ here with us.", "translation": "Жаль, что они не здесь с нами.", "correct": "were", "options": ["are", "was", "were", "been"]}
+]

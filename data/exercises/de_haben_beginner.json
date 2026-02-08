@@ -1,0 +1,12 @@
+[
+  {"id": 46, "sentence": "Ich ___ ein Auto.", "translation": "У меня есть машина.", "correct": "habe", "options": ["habe", "hast", "hat", "haben"]},
+  {"id": 47, "sentence": "Du ___ einen Hund.", "translation": "У тебя есть собака.", "correct": "hast", "options": ["habe", "hast", "hat", "haben"]},
+  {"id": 48, "sentence": "Sie (sg.) ___ eine Katze.", "translation": "У нее есть кошка.", "correct": "hat", "options": ["habe", "hast", "hat", "haben"]},
+  {"id": 49, "sentence": "Wir ___ viel Arbeit.", "translation": "У нас много работы.", "correct": "haben", "options": ["habe", "hat", "habt", "haben"]},
+  {"id": 50, "sentence": "Ihr ___ ein schönes Haus.", "translation": "У вас красивый дом.", "correct": "habt", "options": ["habe", "hat", "habt", "haben"]},
+  {"id": 106, "sentence": "Ich ___ eine Frage.", "translation": "У меня есть вопрос.", "correct": "habe", "options": ["habe", "hast", "hat", "haben"]},
+  {"id": 107, "sentence": "Er ___ zwei Brüder.", "translation": "У него два брата.", "correct": "hat", "options": ["habe", "hast", "hat", "haben"]},
+  {"id": 108, "sentence": "Du ___ blaue Augen.", "translation": "У тебя голубые глаза.", "correct": "hast", "options": ["habe", "hast", "hat", "haben"]},
+  {"id": 109, "sentence": "Sie (pl.) ___ viele Freunde.", "translation": "У них много друзей.", "correct": "haben", "options": ["habe", "hat", "habt", "haben"]},
+  {"id": 110, "sentence": "Wir ___ Hunger.", "translation": "Мы голодны.", "correct": "haben", "options": ["habe", "hat", "habt", "haben"]}
+]

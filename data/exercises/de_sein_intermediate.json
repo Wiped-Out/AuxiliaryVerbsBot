@@ -1,0 +1,12 @@
+[
+  {"id": 36, "sentence": "Gestern ___ ich krank.", "translation": "Вчера я был болен.", "correct": "war", "options": ["bin", "war", "warst", "waren"]},
+  {"id": 37, "sentence": "Die Kinder ___ im Park.", "translation": "Дети были в парке.", "correct": "waren", "options": ["war", "wart", "waren", "sind"]},
+  {"id": 38, "sentence": "Es ___ sehr kalt letzte Nacht.", "translation": "Прошлой ночью было очень холодно.", "correct": "war", "options": ["ist", "war", "waren", "wart"]},
+  {"id": 39, "sentence": "Du ___ nicht zu Hause, als ich anrief.", "translation": "Ты не был дома, когда я звонил.", "correct": "warst", "options": ["bist", "war", "warst", "wart"]},
+  {"id": 40, "sentence": "Sie (pl.) ___ im Urlaub.", "translation": "Они были в отпуске.", "correct": "waren", "options": ["war", "wart", "waren", "sind"]},
+  {"id": 96, "sentence": "Wir ___ im Kino gestern.", "translation": "Мы были в кино вчера.", "correct": "waren", "options": ["war", "wart", "waren", "sind"]},
+  {"id": 97, "sentence": "Der Film ___ sehr spannend.", "translation": "Фильм был очень захватывающим.", "correct": "war", "options": ["ist", "war", "waren", "wart"]},
+  {"id": 98, "sentence": "Ihr ___ zu spät.", "translation": "Вы опоздали.", "correct": "wart", "options": ["war", "warst", "wart", "waren"]},
+  {"id": 99, "sentence": "Ich ___ überrascht von der Nachricht.", "translation": "Я был удивлен новостью.", "correct": "war", "options": ["bin", "war", "warst", "waren"]},
+  {"id": 100, "sentence": "Die Prüfung ___ schwierig.", "translation": "Экзамен был сложным.", "correct": "war", "options": ["ist", "war", "waren", "wart"]}
+]

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вспомогательные глаголы — тренажёр</title>
+    <meta name="description" content="Тренажёр вспомогательных глаголов английского и немецкого языков. Практикуйте to be, have, sein, haben с мгновенной проверкой.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+
+        :root {
+            --bg: #f6f5f1;
+            --white: #fff;
+            --text: #1d1d1f;
+            --text-2: #6e6e73;
+            --border: #d2d2d7;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --green: #16a34a;
+            --green-bg: #dcfce7;
+            --red: #dc2626;
+            --red-bg: #fee2e2;
+            --mono: 'IBM Plex Mono', monospace;
+            --sans: 'Inter', -apple-system, sans-serif;
+            --radius: 8px;
+        }
+
+        html { scroll-behavior: smooth }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---- Header ---- */
+        .site-header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--white);
+        }
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .site-header .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .site-title {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -.01em;
+        }
+        .site-nav { display: flex; gap: 24px }
+        .site-nav a {
+            font-size: 13px;
+            color: var(--text-2);
+            text-decoration: none;
+        }
+        .site-nav a:hover { color: var(--text) }
+
+        /* ---- Intro ---- */
+        .intro {
+            padding: 56px 0 40px;
+            text-align: center;
+        }
+        .intro h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            margin-bottom: 8px;
+        }
+        .intro p {
+            color: var(--text-2);
+            font-size: 15px;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        /* ---- Trainer ---- */
+        .trainer {
+            padding-bottom: 80px;
+        }
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        /* Selection screen */
+        .sel-group { margin-bottom: 24px }
+        .sel-group:last-child { margin-bottom: 0 }
+        .sel-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--text-2);
+            margin-bottom: 8px;
+        }
+        .sel-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .sel-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-family: var(--sans);
+            font-weight: 500;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: .15s;
+            color: var(--text);
+        }
+        .sel-btn:hover { border-color: var(--text); }
+        .sel-btn.active {
+            background: var(--text);
+            color: var(--white);
+            border-color: var(--text);
+        }
+        .sel-btn:disabled {
+            opacity: .35;
+            cursor: default;
+        }
+
+        .start-btn {
+            margin-top: 24px;
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            font-family: var(--sans);
+            font-weight: 600;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background .15s;
+        }
+        .start-btn:hover { background: var(--accent-hover) }
+        .start-btn:disabled {
+            background: var(--border);
+            cursor: default;
+        }
+
+        /* Exercise screen */
+        .ex-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .ex-counter {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text-2);
+        }
+        .ex-score {
+            font-size: 13px;
+            color: var(--text-2);
+        }
+        .ex-score b { color: var(--green) }
+        .ex-progress {
+            width: 100%;
+            height: 3px;
+            background: var(--bg);
+            border-radius: 2px;
+            margin-bottom: 28px;
+        }
+        .ex-progress-bar {
+            height: 100%;
+            background: var(--text);
+            border-radius: 2px;
+            transition: width .3s;
+        }
+
+        .ex-sentence {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 6px;
+            letter-spacing: -.01em;
+        }
+        .ex-sentence .blank {
+            display: inline-block;
+            min-width: 80px;
+            border-bottom: 2px solid var(--accent);
+            text-align: center;
+            color: var(--accent);
+            font-family: var(--mono);
+        }
+        .ex-translation {
+            font-size: 13px;
+            color: var(--text-2);
+            margin-bottom: 28px;
+            font-style: italic;
+        }
+
+        .opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .opt-btn {
+            padding: 12px 16px;
+            font-size: 15px;
+            font-family: var(--mono);
+            font-weight: 600;
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: .15s;
+            color: var(--text);
+        }
+        .opt-btn:hover:not(:disabled) {
+            border-color: var(--text);
+        }
+        .opt-btn.correct {
+            background: var(--green-bg);
+            border-color: var(--green);
+            color: var(--green);
+        }
+        .opt-btn.wrong {
+            background: var(--red-bg);
+            border-color: var(--red);
+            color: var(--red);
+        }
+        .opt-btn:disabled { cursor: default }
+
+        .ex-feedback {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+        .ex-feedback.is-correct {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+        .ex-feedback.is-wrong {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            font-family: var(--sans);
+            font-weight: 600;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--text);
+            transition: .15s;
+        }
+        .next-btn:hover { border-color: var(--text) }
+
+        /* Results screen */
+        .res-score {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px 0 4px;
+            letter-spacing: -.03em;
+        }
+        .res-label {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-2);
+            margin-bottom: 24px;
+        }
+        .res-bar {
+            height: 8px;
+            background: var(--red-bg);
+            border-radius: 4px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+        .res-bar-fill {
+            height: 100%;
+            background: var(--green);
+            border-radius: 4px;
+            transition: width .6s ease;
+        }
+        .res-detail {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+        .res-detail span { color: var(--text-2) }
+        .res-detail b { color: var(--text) }
+
+        /* ---- Ref tables ---- */
+        .ref {
+            padding-bottom: 80px;
+        }
+        .ref h2 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -.01em;
+            margin-bottom: 20px;
+        }
+        .ref-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .ref-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+        }
+        .ref-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .ref-table th {
+            text-align: left;
+            font-weight: 500;
+            color: var(--text-2);
+            padding: 4px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .ref-table td {
+            padding: 5px 0;
+            font-family: var(--mono);
+            font-size: 13px;
+        }
+
+        /* ---- Footer ---- */
+        .site-footer {
+            padding: 24px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-2);
+        }
+
+        .hidden { display: none !important }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 560px) {
+            .intro h1 { font-size: 22px }
+            .card { padding: 20px }
+            .ex-sentence { font-size: 17px }
+            .ref-grid { grid-template-columns: 1fr }
+            .opts { grid-template-columns: 1fr }
+            .site-nav { gap: 16px }
+            .res-score { font-size: 36px }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrap">
+        <div class="site-title">auxiliary verbs</div>
+        <nav class="site-nav">
+            <a href="#trainer">Тренажёр</a>
+            <a href="#reference">Справка</a>
+        </nav>
+    </div>
+</header>
+
+<section class="intro">
+    <div class="wrap">
+        <h1>Вспомогательные глаголы</h1>
+        <p>Выберите язык, глагол и уровень сложности. Тренируйтесь столько, сколько нужно.</p>
+    </div>
+</section>
+
+<section class="trainer" id="trainer">
+    <div class="wrap">
+        <!-- Selection -->
+        <div class="card" id="screen-select">
+            <div class="sel-group">
+                <div class="sel-label">Язык</div>
+                <div class="sel-row" id="lang-row"></div>
+            </div>
+            <div class="sel-group">
+                <div class="sel-label">Глагол</div>
+                <div class="sel-row" id="verb-row"></div>
+            </div>
+            <div class="sel-group">
+                <div class="sel-label">Уровень</div>
+                <div class="sel-row" id="diff-row"></div>
+            </div>
+            <button class="start-btn" id="start-btn" disabled>Начать</button>
+        </div>
+
+        <!-- Exercise -->
+        <div class="card hidden" id="screen-exercise">
+            <div class="ex-top">
+                <span class="ex-counter" id="ex-counter"></span>
+                <span class="ex-score" id="ex-score"></span>
+            </div>
+            <div class="ex-progress"><div class="ex-progress-bar" id="ex-progress"></div></div>
+            <div class="ex-sentence" id="ex-sentence"></div>
+            <div class="ex-translation" id="ex-translation"></div>
+            <div class="opts" id="ex-opts"></div>
+            <div class="ex-feedback hidden" id="ex-feedback"></div>
+            <button class="next-btn hidden" id="next-btn">Далее</button>
+        </div>
+
+        <!-- Results -->
+        <div class="card hidden" id="screen-results">
+            <div class="res-score" id="res-score"></div>
+            <div class="res-label">правильных ответов</div>
+            <div class="res-bar"><div class="res-bar-fill" id="res-bar"></div></div>
+            <div class="res-detail" id="res-detail"></div>
+            <button class="start-btn" id="restart-btn">Ещё раз</button>
+            <button class="next-btn" id="back-btn" style="margin-top:8px">Выбрать другое</button>
+        </div>
+    </div>
+</section>
+
+<section class="ref" id="reference">
+    <div class="wrap">
+        <h2>Справка по формам</h2>
+        <div class="ref-grid">
+            <div class="ref-card">
+                <h3>to be <span style="color:var(--text-2);font-weight:400;font-size:12px">English</span></h3>
+                <table class="ref-table">
+                    <tr><th>Лицо</th><th>Present</th><th>Past</th></tr>
+                    <tr><td>I</td><td>am</td><td>was</td></tr>
+                    <tr><td>you</td><td>are</td><td>were</td></tr>
+                    <tr><td>he/she/it</td><td>is</td><td>was</td></tr>
+                    <tr><td>we/they</td><td>are</td><td>were</td></tr>
+                </table>
+            </div>
+            <div class="ref-card">
+                <h3>have <span style="color:var(--text-2);font-weight:400;font-size:12px">English</span></h3>
+                <table class="ref-table">
+                    <tr><th>Лицо</th><th>Present</th><th>Past</th></tr>
+                    <tr><td>I/you</td><td>have</td><td>had</td></tr>
+                    <tr><td>he/she/it</td><td>has</td><td>had</td></tr>
+                    <tr><td>we/they</td><td>have</td><td>had</td></tr>
+                </table>
+            </div>
+            <div class="ref-card">
+                <h3>sein <span style="color:var(--text-2);font-weight:400;font-size:12px">Deutsch</span></h3>
+                <table class="ref-table">
+                    <tr><th>Лицо</th><th>Pr&auml;sens</th><th>Pr&auml;teritum</th></tr>
+                    <tr><td>ich</td><td>bin</td><td>war</td></tr>
+                    <tr><td>du</td><td>bist</td><td>warst</td></tr>
+                    <tr><td>er/sie/es</td><td>ist</td><td>war</td></tr>
+                    <tr><td>wir/sie</td><td>sind</td><td>waren</td></tr>
+                    <tr><td>ihr</td><td>seid</td><td>wart</td></tr>
+                </table>
+            </div>
+            <div class="ref-card">
+                <h3>haben <span style="color:var(--text-2);font-weight:400;font-size:12px">Deutsch</span></h3>
+                <table class="ref-table">
+                    <tr><th>Лицо</th><th>Pr&auml;sens</th><th>Pr&auml;teritum</th></tr>
+                    <tr><td>ich</td><td>habe</td><td>hatte</td></tr>
+                    <tr><td>du</td><td>hast</td><td>hattest</td></tr>
+                    <tr><td>er/sie/es</td><td>hat</td><td>hatte</td></tr>
+                    <tr><td>wir/sie</td><td>haben</td><td>hatten</td></tr>
+                    <tr><td>ihr</td><td>habt</td><td>hattet</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="wrap">Тренажёр вспомогательных глаголов &middot; English &amp; Deutsch</div>
+</footer>
+
+<script>
+const DATA = {
+  en_to_be_beginner: [
+    {s:"I ___ a student.",t:"Я студент.",c:"am",o:["am","is","are","was"]},
+    {s:"She ___ my sister.",t:"Она моя сестра.",c:"is",o:["am","is","are","were"]},
+    {s:"They ___ happy.",t:"Они счастливы.",c:"are",o:["am","is","are","was"]},
+    {s:"He ___ a doctor.",t:"Он врач.",c:"is",o:["am","is","are","were"]},
+    {s:"We ___ friends.",t:"Мы друзья.",c:"are",o:["am","is","are","was"]},
+    {s:"You ___ very smart.",t:"Ты очень умный.",c:"are",o:["am","is","are","was"]},
+    {s:"It ___ a beautiful day.",t:"Это прекрасный день.",c:"is",o:["am","is","are","was"]},
+    {s:"The cat ___ on the table.",t:"Кошка на столе.",c:"is",o:["am","is","are","were"]},
+    {s:"I ___ ready.",t:"Я готов.",c:"am",o:["am","is","are","was"]},
+    {s:"They ___ from Russia.",t:"Они из России.",c:"are",o:["am","is","are","was"]}
+  ],
+  en_to_be_intermediate: [
+    {s:"I ___ tired yesterday.",t:"Я был уставшим вчера.",c:"was",o:["am","was","were","be"]},
+    {s:"They ___ at school last week.",t:"Они были в школе на прошлой неделе.",c:"were",o:["are","was","were","been"]},
+    {s:"She ___ not happy about the news.",t:"Она не была рада новостям.",c:"was",o:["is","was","were","been"]},
+    {s:"The children ___ playing in the garden.",t:"Дети играли в саду.",c:"were",o:["was","were","are","is"]},
+    {s:"It ___ cold last night.",t:"Вчера вечером было холодно.",c:"was",o:["is","was","were","been"]},
+    {s:"We ___ at the cinema yesterday.",t:"Мы были в кинотеатре вчера.",c:"were",o:["are","was","were","been"]},
+    {s:"You ___ right about that.",t:"Ты был прав насчет этого.",c:"were",o:["are","was","were","is"]},
+    {s:"The movie ___ very interesting.",t:"Фильм был очень интересным.",c:"was",o:["is","was","were","been"]},
+    {s:"My parents ___ born in 1980.",t:"Мои родители родились в 1980 году.",c:"were",o:["are","was","were","is"]},
+    {s:"The weather ___ perfect for a picnic.",t:"Погода была идеальной для пикника.",c:"was",o:["is","was","were","been"]}
+  ],
+  en_to_be_advanced: [
+    {s:"If I ___ you, I would accept the offer.",t:"Если бы я был тобой, я бы принял предложение.",c:"were",o:["am","was","were","be"]},
+    {s:"The report ___ submitted before the deadline.",t:"Отчет был подан до крайнего срока.",c:"was",o:["is","was","were","been"]},
+    {s:"Had they ___ more careful, the accident wouldn't have happened.",t:"Если бы они были более осторожными, аварии бы не случилось.",c:"been",o:["be","was","were","been"]},
+    {s:"I wish I ___ taller.",t:"Жаль, что я не выше ростом.",c:"were",o:["am","was","were","been"]},
+    {s:"The documents ___ supposed to be signed yesterday.",t:"Документы должны были быть подписаны вчера.",c:"were",o:["are","was","were","been"]},
+    {s:"If it ___ not for you, I would have failed.",t:"Если бы не ты, я бы провалился.",c:"were",o:["am","was","were","is"]},
+    {s:"The work ___ completed by the team.",t:"Работа была выполнена командой.",c:"was",o:["is","was","were","been"]},
+    {s:"She acts as if she ___ the boss.",t:"Она ведет себя так, как будто она начальница.",c:"were",o:["am","was","were","is"]},
+    {s:"The results ___ announced last Friday.",t:"Результаты были объявлены в прошлую пятницу.",c:"were",o:["are","was","were","been"]},
+    {s:"I wish they ___ here with us.",t:"Жаль, что они не здесь с нами.",c:"were",o:["are","was","were","been"]}
+  ],
+  en_have_beginner: [
+    {s:"I ___ a car.",t:"У меня есть машина.",c:"have",o:["have","has","had","having"]},
+    {s:"She ___ a beautiful dress.",t:"У нее есть красивое платье.",c:"has",o:["have","has","had","having"]},
+    {s:"We ___ two children.",t:"У нас двое детей.",c:"have",o:["have","has","had","having"]},
+    {s:"He ___ a new job.",t:"У него новая работа.",c:"has",o:["have","has","had","having"]},
+    {s:"They ___ many friends.",t:"У них много друзей.",c:"have",o:["have","has","had","having"]},
+    {s:"I ___ a question.",t:"У меня есть вопрос.",c:"have",o:["have","has","had","having"]},
+    {s:"She ___ blue eyes.",t:"У нее голубые глаза.",c:"has",o:["have","has","had","having"]},
+    {s:"We ___ a big house.",t:"У нас большой дом.",c:"have",o:["have","has","had","having"]},
+    {s:"The cat ___ sharp claws.",t:"У кошки острые когти.",c:"has",o:["have","has","had","having"]},
+    {s:"You ___ a nice smile.",t:"У тебя милая улыбка.",c:"have",o:["have","has","had","having"]}
+  ],
+  en_have_intermediate: [
+    {s:"He ___ a dog when he was young.",t:"У него была собака, когда он был молодым.",c:"had",o:["have","has","had","having"]},
+    {s:"I ___ already finished my homework.",t:"Я уже закончил домашнюю работу.",c:"have",o:["have","has","had","having"]},
+    {s:"She ___ never been to Paris.",t:"Она никогда не была в Париже.",c:"has",o:["have","has","had","having"]},
+    {s:"We ___ just arrived at the airport.",t:"Мы только что прибыли в аэропорт.",c:"have",o:["have","has","had","having"]},
+    {s:"They ___ lived here for ten years.",t:"Они прожили здесь десять лет.",c:"have",o:["have","has","had","having"]},
+    {s:"She ___ visited many countries.",t:"Она посетила много стран.",c:"has",o:["have","has","had","having"]},
+    {s:"I ___ seen this movie before.",t:"Я видел этот фильм раньше.",c:"have",o:["have","has","had","having"]},
+    {s:"They ___ owned this house for years.",t:"Они владели этим домом годами.",c:"have",o:["have","has","had","having"]},
+    {s:"He ___ worked here since 2020.",t:"Он работал здесь с 2020 года.",c:"has",o:["have","has","had","having"]},
+    {s:"We ___ already eaten dinner.",t:"Мы уже поужинали.",c:"have",o:["have","has","had","having"]}
+  ],
+  en_have_advanced: [
+    {s:"By the time she arrived, he ___ already left.",t:"К тому времени, как она пришла, он уже ушел.",c:"had",o:["have","has","had","having"]},
+    {s:"I ___ been working here since 2015.",t:"Я работаю здесь с 2015 года.",c:"have",o:["have","has","had","having"]},
+    {s:"She ___ been studying for three hours when I called.",t:"Она училась три часа, когда я позвонил.",c:"had",o:["have","has","had","having"]},
+    {s:"If I ___ known earlier, I would have helped.",t:"Если бы я знал раньше, я бы помог.",c:"had",o:["have","has","had","having"]},
+    {s:"The project ___ been completed before the deadline.",t:"Проект был завершен до крайнего срока.",c:"had",o:["have","has","had","having"]},
+    {s:"They ___ been waiting for hours before the train arrived.",t:"Они ждали часами, прежде чем прибыл поезд.",c:"had",o:["have","has","had","having"]},
+    {s:"I wish I ___ studied harder.",t:"Жаль, что я не учился усерднее.",c:"had",o:["have","has","had","having"]},
+    {s:"We ___ never seen such a beautiful sunset.",t:"Мы никогда не видели такого красивого заката.",c:"have",o:["have","has","had","having"]},
+    {s:"She ___ already finished when I started.",t:"Она уже закончила, когда я начал.",c:"had",o:["have","has","had","having"]},
+    {s:"If only we ___ more time.",t:"Если бы только у нас было больше времени.",c:"had",o:["have","has","had","having"]}
+  ],
+  de_sein_beginner: [
+    {s:"Ich ___ müde.",t:"Я уставший.",c:"bin",o:["bin","bist","ist","sind"]},
+    {s:"Du ___ mein Freund.",t:"Ты мой друг.",c:"bist",o:["bin","bist","ist","sind"]},
+    {s:"Er ___ Lehrer.",t:"Он учитель.",c:"ist",o:["bin","bist","ist","sind"]},
+    {s:"Wir ___ glücklich.",t:"Мы счастливы.",c:"sind",o:["bin","ist","seid","sind"]},
+    {s:"Ihr ___ nett.",t:"Вы милые.",c:"seid",o:["bin","ist","seid","sind"]},
+    {s:"Sie (sg.) ___ schön.",t:"Она красивая.",c:"ist",o:["bin","bist","ist","sind"]},
+    {s:"Das Buch ___ interessant.",t:"Книга интересная.",c:"ist",o:["bin","bist","ist","sind"]},
+    {s:"Ich ___ Student.",t:"Я студент.",c:"bin",o:["bin","bist","ist","sind"]},
+    {s:"Sie (pl.) ___ aus Deutschland.",t:"Они из Германии.",c:"sind",o:["bin","ist","seid","sind"]},
+    {s:"Du ___ sehr klug.",t:"Ты очень умный.",c:"bist",o:["bin","bist","ist","sind"]}
+  ],
+  de_sein_intermediate: [
+    {s:"Gestern ___ ich krank.",t:"Вчера я был болен.",c:"war",o:["bin","war","warst","waren"]},
+    {s:"Die Kinder ___ im Park.",t:"Дети были в парке.",c:"waren",o:["war","wart","waren","sind"]},
+    {s:"Es ___ sehr kalt letzte Nacht.",t:"Прошлой ночью было очень холодно.",c:"war",o:["ist","war","waren","wart"]},
+    {s:"Du ___ nicht zu Hause, als ich anrief.",t:"Ты не был дома, когда я звонил.",c:"warst",o:["bist","war","warst","wart"]},
+    {s:"Sie (pl.) ___ im Urlaub.",t:"Они были в отпуске.",c:"waren",o:["war","wart","waren","sind"]},
+    {s:"Wir ___ im Kino gestern.",t:"Мы были в кино вчера.",c:"waren",o:["war","wart","waren","sind"]},
+    {s:"Der Film ___ sehr spannend.",t:"Фильм был очень захватывающим.",c:"war",o:["ist","war","waren","wart"]},
+    {s:"Ihr ___ zu spät.",t:"Вы опоздали.",c:"wart",o:["war","warst","wart","waren"]},
+    {s:"Ich ___ überrascht von der Nachricht.",t:"Я был удивлен новостью.",c:"war",o:["bin","war","warst","waren"]},
+    {s:"Die Prüfung ___ schwierig.",t:"Экзамен был сложным.",c:"war",o:["ist","war","waren","wart"]}
+  ],
+  de_sein_advanced: [
+    {s:"Wenn ich reich ___, würde ich reisen.",t:"Если бы я был богатым, я бы путешествовал.",c:"wäre",o:["bin","war","wäre","sei"]},
+    {s:"Er tat so, als ___ er krank.",t:"Он делал вид, что болен.",c:"wäre",o:["ist","war","wäre","sei"]},
+    {s:"Ich wünschte, du ___ hier.",t:"Жаль, что тебя нет здесь.",c:"wärst",o:["bist","warst","wärst","wärest"]},
+    {s:"Es ___ besser, wenn wir früher gegangen wären.",t:"Было бы лучше, если бы мы ушли раньше.",c:"wäre",o:["ist","war","wäre","sei"]},
+    {s:"Wenn sie (sg.) hier ___, könnte sie helfen.",t:"Если бы она была здесь, она могла бы помочь.",c:"wäre",o:["ist","war","wäre","sei"]},
+    {s:"Ich wünschte, ich ___ jünger.",t:"Жаль, что я не моложе.",c:"wäre",o:["bin","war","wäre","sei"]},
+    {s:"Wenn das Wetter besser ___, gingen wir spazieren.",t:"Если бы погода была лучше, мы бы пошли гулять.",c:"wäre",o:["ist","war","wäre","sei"]},
+    {s:"Sie täten so, als ___ sie überrascht.",t:"Они делали вид, что удивлены.",c:"wären",o:["sind","waren","wären","seien"]},
+    {s:"Es ___ schön gewesen, dich zu sehen.",t:"Было бы приятно увидеть тебя.",c:"wäre",o:["ist","war","wäre","sei"]},
+    {s:"Wenn du pünktlich ___, hätten wir den Zug erreicht.",t:"Если бы ты был пунктуальным, мы бы успели на поезд.",c:"wärst",o:["bist","warst","wärst","seist"]}
+  ],
+  de_haben_beginner: [
+    {s:"Ich ___ ein Auto.",t:"У меня есть машина.",c:"habe",o:["habe","hast","hat","haben"]},
+    {s:"Du ___ einen Hund.",t:"У тебя есть собака.",c:"hast",o:["habe","hast","hat","haben"]},
+    {s:"Sie (sg.) ___ eine Katze.",t:"У нее есть кошка.",c:"hat",o:["habe","hast","hat","haben"]},
+    {s:"Wir ___ viel Arbeit.",t:"У нас много работы.",c:"haben",o:["habe","hat","habt","haben"]},
+    {s:"Ihr ___ ein schönes Haus.",t:"У вас красивый дом.",c:"habt",o:["habe","hat","habt","haben"]},
+    {s:"Ich ___ eine Frage.",t:"У меня есть вопрос.",c:"habe",o:["habe","hast","hat","haben"]},
+    {s:"Er ___ zwei Brüder.",t:"У него два брата.",c:"hat",o:["habe","hast","hat","haben"]},
+    {s:"Du ___ blaue Augen.",t:"У тебя голубые глаза.",c:"hast",o:["habe","hast","hat","haben"]},
+    {s:"Sie (pl.) ___ viele Freunde.",t:"У них много друзей.",c:"haben",o:["habe","hat","habt","haben"]},
+    {s:"Wir ___ Hunger.",t:"Мы голодны.",c:"haben",o:["habe","hat","habt","haben"]}
+  ],
+  de_haben_intermediate: [
+    {s:"Ich ___ gestern viel gearbeitet.",t:"Я вчера много работал.",c:"habe",o:["habe","hatte","hätte","haben"]},
+    {s:"Er ___ keine Zeit letzte Woche.",t:"У него не было времени на прошлой неделе.",c:"hatte",o:["hat","hatte","hätte","hatten"]},
+    {s:"Wir ___ das Buch schon gelesen.",t:"Мы уже прочитали книгу.",c:"haben",o:["haben","hatten","hätten","hat"]},
+    {s:"Die Studenten ___ die Prüfung bestanden.",t:"Студенты сдали экзамен.",c:"haben",o:["haben","hatten","hat","hätten"]},
+    {s:"Du ___ recht gehabt.",t:"Ты был прав.",c:"hast",o:["hast","hattest","hättest","haben"]},
+    {s:"Sie (sg.) ___ einen Unfall gehabt.",t:"Она попала в аварию.",c:"hat",o:["hat","hatte","hätte","haben"]},
+    {s:"Ihr ___ das schon gemacht.",t:"Вы уже это сделали.",c:"habt",o:["habt","hattet","hättet","haben"]},
+    {s:"Ich ___ kein Glück gehabt.",t:"Мне не повезло.",c:"habe",o:["habe","hatte","hätte","haben"]},
+    {s:"Wir ___ viel Spaß gehabt.",t:"Мы много повеселились.",c:"haben",o:["haben","hatten","hätten","hat"]},
+    {s:"Du ___ genug Zeit gehabt.",t:"У тебя было достаточно времени.",c:"hast",o:["hast","hattest","hättest","haben"]}
+  ],
+  de_haben_advanced: [
+    {s:"Wenn ich mehr Zeit ___, würde ich dir helfen.",t:"Если бы у меня было больше времени, я бы помог тебе.",c:"hätte",o:["habe","hatte","hätte","hättest"]},
+    {s:"Ich wünschte, ich ___ mehr Geld.",t:"Жаль, что у меня нет больше денег.",c:"hätte",o:["habe","hatte","hätte","haben"]},
+    {s:"Wenn du mir geholfen ___, wäre ich fertig.",t:"Если бы ты мне помог, я бы закончил.",c:"hättest",o:["hast","hattest","hättest","hätte"]},
+    {s:"Er tat so, als ___ er nichts gehört.",t:"Он делал вид, что ничего не слышал.",c:"hätte",o:["hat","hatte","hätte","habe"]},
+    {s:"Wenn wir das gewusst ___, wären wir nicht gekommen.",t:"Если бы мы это знали, мы бы не пришли.",c:"hätten",o:["haben","hatten","hätten","hättet"]},
+    {s:"Wenn ich das gewusst ___, hätte ich anders gehandelt.",t:"Если бы я это знал, я бы действовал иначе.",c:"hätte",o:["habe","hatte","hätte","haben"]},
+    {s:"Ich wünschte, wir ___ mehr Zeit zusammen.",t:"Жаль, что у нас нет больше времени вместе.",c:"hätten",o:["haben","hatten","hätten","hättet"]},
+    {s:"Wenn sie (sg.) Geduld ___, würde es klappen.",t:"Если бы у нее было терпение, это бы получилось.",c:"hätte",o:["hat","hatte","hätte","haben"]},
+    {s:"Sie täten so, als ___ sie nichts davon gewusst.",t:"Они делали вид, что ничего об этом не знали.",c:"hätten",o:["haben","hatten","hätten","hättet"]},
+    {s:"Wenn ihr früher angefangen ___, wärt ihr fertig.",t:"Если бы вы начали раньше, вы бы закончили.",c:"hättet",o:["habt","hattet","hättet","hätten"]}
+  ]
+};
+
+const LANGS = [
+  { id: 'en', label: 'English' },
+  { id: 'de', label: 'Deutsch' }
+];
+const VERBS = {
+  en: [{ id: 'to_be', label: 'to be' }, { id: 'have', label: 'have' }],
+  de: [{ id: 'sein', label: 'sein' }, { id: 'haben', label: 'haben' }]
+};
+const DIFFS = [
+  { id: 'beginner', label: 'Начальный' },
+  { id: 'intermediate', label: 'Средний' },
+  { id: 'advanced', label: 'Продвинутый' }
+];
+
+let sel = { lang: null, verb: null, diff: null };
+let exercises = [], idx = 0, correct = 0, answered = false;
+
+const $ = id => document.getElementById(id);
+const show = id => { $('screen-select').classList.add('hidden'); $('screen-exercise').classList.add('hidden'); $('screen-results').classList.add('hidden'); $(id).classList.remove('hidden'); };
+
+function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function renderSel() {
+  const langRow = $('lang-row');
+  langRow.innerHTML = '';
+  LANGS.forEach(l => {
+    const b = document.createElement('button');
+    b.className = 'sel-btn' + (sel.lang === l.id ? ' active' : '');
+    b.textContent = l.label;
+    b.onclick = () => { sel.lang = l.id; sel.verb = null; sel.diff = null; renderSel(); };
+    langRow.appendChild(b);
+  });
+
+  const verbRow = $('verb-row');
+  verbRow.innerHTML = '';
+  const verbs = sel.lang ? VERBS[sel.lang] : [];
+  if (!verbs.length) {
+    const b = document.createElement('button');
+    b.className = 'sel-btn'; b.disabled = true; b.textContent = 'Сначала выберите язык';
+    verbRow.appendChild(b);
+  } else {
+    verbs.forEach(v => {
+      const b = document.createElement('button');
+      b.className = 'sel-btn' + (sel.verb === v.id ? ' active' : '');
+      b.textContent = v.label;
+      b.onclick = () => { sel.verb = v.id; sel.diff = null; renderSel(); };
+      verbRow.appendChild(b);
+    });
+  }
+
+  const diffRow = $('diff-row');
+  diffRow.innerHTML = '';
+  if (!sel.verb) {
+    const b = document.createElement('button');
+    b.className = 'sel-btn'; b.disabled = true; b.textContent = 'Сначала выберите глагол';
+    diffRow.appendChild(b);
+  } else {
+    DIFFS.forEach(d => {
+      const b = document.createElement('button');
+      b.className = 'sel-btn' + (sel.diff === d.id ? ' active' : '');
+      b.textContent = d.label;
+      b.onclick = () => { sel.diff = d.id; renderSel(); };
+      diffRow.appendChild(b);
+    });
+  }
+
+  $('start-btn').disabled = !(sel.lang && sel.verb && sel.diff);
+}
+
+function startTraining() {
+  const key = sel.lang + '_' + sel.verb + '_' + sel.diff;
+  exercises = shuffle(DATA[key]);
+  idx = 0; correct = 0; answered = false;
+  show('screen-exercise');
+  renderExercise();
+}
+
+function renderExercise() {
+  const ex = exercises[idx];
+  const total = exercises.length;
+  answered = false;
+
+  $('ex-counter').textContent = (idx + 1) + ' / ' + total;
+  $('ex-score').innerHTML = '<b>' + correct + '</b> из ' + (idx) + ' правильно';
+  $('ex-progress').style.width = ((idx / total) * 100) + '%';
+
+  const parts = ex.s.split('___');
+  $('ex-sentence').innerHTML = parts[0] + '<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>' + parts[1];
+  $('ex-translation').textContent = ex.t;
+
+  const opts = $('ex-opts');
+  opts.innerHTML = '';
+  shuffle(ex.o).forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = o;
+    b.onclick = () => answer(o, b);
+    opts.appendChild(b);
+  });
+
+  $('ex-feedback').classList.add('hidden');
+  $('next-btn').classList.add('hidden');
+}
+
+function answer(choice, btn) {
+  if (answered) return;
+  answered = true;
+  const ex = exercises[idx];
+  const isCorrect = choice === ex.c;
+  if (isCorrect) correct++;
+
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  // highlight correct
+  [...$('ex-opts').children].forEach(b => {
+    b.disabled = true;
+    if (b.textContent === ex.c) b.classList.add('correct');
+  });
+
+  const parts = ex.s.split('___');
+  $('ex-sentence').innerHTML = parts[0] + '<span class="blank">' + ex.c + '</span>' + parts[1];
+
+  const fb = $('ex-feedback');
+  fb.classList.remove('hidden', 'is-correct', 'is-wrong');
+  fb.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+  fb.textContent = isCorrect ? 'Правильно!' : 'Неправильно. Ответ: ' + ex.c;
+
+  $('ex-score').innerHTML = '<b>' + correct + '</b> из ' + (idx + 1) + ' правильно';
+
+  if (idx < exercises.length - 1) {
+    $('next-btn').classList.remove('hidden');
+  } else {
+    const nb = $('next-btn');
+    nb.classList.remove('hidden');
+    nb.textContent = 'Результаты';
+    nb.onclick = showResults;
+  }
+}
+
+$('next-btn').addEventListener('click', function go() {
+  if (idx >= exercises.length - 1) return;
+  idx++;
+  this.textContent = 'Далее';
+  this.onclick = go;
+  renderExercise();
+});
+
+function showResults() {
+  show('screen-results');
+  const pct = Math.round((correct / exercises.length) * 100);
+  $('res-score').textContent = pct + '%';
+  $('res-bar').style.width = pct + '%';
+  $('res-detail').innerHTML = '<span>Правильно: <b>' + correct + '</b></span><span>Ошибок: <b>' + (exercises.length - correct) + '</b></span><span>Всего: <b>' + exercises.length + '</b></span>';
+  $('next-btn').textContent = 'Далее';
+  $('next-btn').onclick = null;
+}
+
+$('start-btn').addEventListener('click', startTraining);
+$('restart-btn').addEventListener('click', startTraining);
+$('back-btn').addEventListener('click', () => { show('screen-select'); renderSel(); });
+
+renderSel();
+</script>
+</body>
+</html>
